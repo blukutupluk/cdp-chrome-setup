@@ -1,0 +1,34 @@
+# Auto-start layanan OpenCode (idempotent, aman dipanggil berulang)
+# [orch-disabled] [ -x "$HOME/bin/start-all-services" ] && "$HOME/bin/start-all-services" >/dev/null 2>&1
+
+# Baca secret dari ~/.secrets (chmod 600). Jangan pernah menyalin isinya ke file lain.
+load_secret() {
+  local name="${1:-}" file
+  if [[ -z "$name" || ! "$name" =~ ^[A-Za-z0-9._-]+$ ]]; then
+    echo "Usage: load_secret <nama>" >&2
+    return 1
+  fi
+  file="$HOME/.secrets/$name"
+  if [[ ! -r "$file" ]]; then
+    echo "Secret tidak ditemukan atau tidak bisa dibaca: $file" >&2
+    return 1
+  fi
+  cat -- "$file"
+}
+
+# local helpers
+export PATH="$HOME/.local/bin:$PATH"
+
+# MCP Stitch (Google) — key dibaca dari ~/.secrets, bukan ditulis di sini
+export STITCH_API_KEY="$(tr -d '\n' < "$HOME/.secrets/stitch-api-key" 2>/dev/null)"
+
+# >>> ORCH-SESSION-HOOK >>>
+if [ -f "$HOME/SYSTEM/orchestrator.env" ]; then
+  . "$HOME/SYSTEM/orchestrator.env"
+  if [ "${AUTO_START_ON_OPEN:-1}" = "1" ]; then
+    if [ ! -f "$HOME/.local/run/keepalive.pid" ] || ! kill -0 "$(cat "$HOME/.local/run/keepalive.pid" 2>/dev/null)" 2>/dev/null; then
+      setsid "$HOME/bin/orch-engine" up session >> "$HOME/.local/log/services/session-boot.log" 2>&1 < /dev/null &
+    fi
+  fi
+fi
+# <<< ORCH-SESSION-HOOK <<<

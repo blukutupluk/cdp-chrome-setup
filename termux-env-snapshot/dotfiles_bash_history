@@ -1,0 +1,33 @@
+opencode --version
+npm uninstall -g opencode opencode-ai
+bun remove -g opencode opencode-ai
+opencode --version
+ls -la /data/data/com.termux/files/usr/bin/opencode && rm -f /data/data/com.termux/files/usr/bin/opencode && rm -rf /data/data/com.termux/files/usr/lib/node_modules/opencode /data/data/com.termux/files/usr/lib/node_modules/opencode-ai && hash -r; opencode --version
+opencode --v
+pkg update -y && pkg upgrade -y && pkg install -y nodejs-lts git && npm install -g opencode-ai && which opencode && opencode --version
+npm install -g opencode-ai --os=linux && which opencode && opencode --version
+curl -fsSL https://raw.githubusercontent.com/bd-loser/opencode-bionic/main/repo-setup.sh | bash
+fish 
+lz
+ls
+cd storage
+ls
+cd downloads
+ls
+mv pondasi.sh ~/
+cd
+ls
+chmod +x pondasi.sh
+ls
+./pondasi.sh
+cd
+shell
+which shell
+pkg install which
+which shell
+fish
+fish
+exit
+mount --bind /data/data/com.termux/files/home /storage/7544-8C33/Termux
+ls
+exit
